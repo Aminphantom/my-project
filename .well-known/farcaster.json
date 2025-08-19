@@ -1,0 +1,19 @@
+{
+  "miniapp": {
+    "version": "1",
+    "name": "Rewards (Mini App)",
+    "iconUrl": "https://YOUR_DOMAIN/icon-1024.png",
+    "homeUrl": "https://YOUR_DOMAIN/index.html",
+    "splashImageUrl": "https://YOUR_DOMAIN/splash-200.png",
+    "splashBackgroundColor": "#0b0b0f",
+    "subtitle": "Rewards & Leaderboard",
+    "description": "See your weekly score and rankings instantly.",
+    "primaryCategory": "utility",
+    "tags": [
+      "rewards",
+      "leaderboard",
+      "search",
+      "stats"
+    ]
+  }
+}

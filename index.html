@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rewards — Mini App</title>
+    <meta name="theme-color" content="#0b0b0f" />
+
+    <!-- Share embed for feeds (replace YOUR_DOMAIN after deploy) -->
+    <meta name="fc:miniapp" content='{
+      "version":"1",
+      "imageUrl":"https://YOUR_DOMAIN/og.png",
+      "button":{
+        "title":"Open Rewards",
+        "action":{
+          "type":"launch_miniapp",
+          "name":"Rewards (Mini App)",
+          "url":"https://YOUR_DOMAIN/index.html",
+          "splashImageUrl":"https://YOUR_DOMAIN/splash-200.png",
+          "splashBackgroundColor":"#0b0b0f"
+        }
+      }
+    }' />
+    <!-- Backwards compatibility -->
+    <meta name="fc:frame" content='{
+      "version":"1",
+      "imageUrl":"https://YOUR_DOMAIN/og.png",
+      "button":{
+        "title":"Open Rewards",
+        "action":{
+          "type":"launch_frame",
+          "name":"Rewards (Mini App)",
+          "url":"https://YOUR_DOMAIN/index.html",
+          "splashImageUrl":"https://YOUR_DOMAIN/splash-200.png",
+          "splashBackgroundColor":"#0b0b0f"
+        }
+      }
+    }' />
+
+    <style>
+      :root {
+        --bg: #0b0b0f;
+        --card: #16161d;
+        --muted: #a0a0ad;
+        --text: #ffffff;
+        --accent: #8b5cf6; /* purple */
+        --accent-2: #4ade80; /* green for BOOSTED */
+        --shadow: 0 10px 30px rgba(0,0,0,0.35);
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; padding: 0; background: var(--bg); color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      }
+      .container {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 20px 14px 28px;
+      }
+      header {
+        display: flex; align-items: center; gap: 12px; padding: 14px 4px 18px;
+      }
+      header .dot { width: 28px; height: 28px; background: var(--accent); border-radius: 999px; display: grid; place-items: center; box-shadow: var(--shadow); }
+      header h1 { margin: 0; font-size: 28px; letter-spacing: 0.3px; }
+      .pill {
+        background: rgba(74, 222, 128, 0.12);
+        border: 1px solid rgba(74, 222, 128, 0.25);
+        color: var(--text);
+        padding: 14px 16px;
+        border-radius: var(--radius);
+        margin-bottom: 16px;
+        display: flex; align-items: center; gap: 12px;
+      }
+      .pill .icon { width: 28px; height: 28px; border-radius: 50%; background: #253b2f; display: grid; place-items: center; color: #8ef7b0; font-weight: 700; }
+      .card {
+        background: var(--card);
+        border-radius: 22px;
+        padding: 18px 18px 16px;
+        box-shadow: var(--shadow);
+        margin-bottom: 14px;
+      }
+      .muted { color: var(--muted); }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+      .btn {
+        background: #1d1d26;
+        border: 1px solid #2b2b36;
+        padding: 12px 14px;
+        border-radius: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center; gap: 8px;
+        text-decoration: none; color: var(--text);
+      }
+      .kbd { background: #262630; padding: 8px 12px; border-radius: 12px; }
+      .score { font-size: 64px; font-weight: 800; text-align: center; margin: 0; padding: 6px 0 0; }
+      .boosted { color: #4ade80; font-weight: 700; text-align: center; margin: 8px 0 6px; }
+      .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; gap: 10px; color: var(--muted); margin-top: 6px; }
+      .grid-3 .val { color: var(--text); font-weight: 700; margin-top: 4px; }
+      h2 { font-size: 22px; margin: 16px 4px 8px; }
+      .leader { background: #121219; border: 1px solid #2b2b36; padding: 12px; border-radius: 16px; display:flex; align-items:center; justify-content:space-between; margin: 8px 0; }
+      .you { background: #181826; }
+      .right { color: var(--muted); font-weight: 700; }
+      footer {
+        margin-top: 18px; text-align: center; color: var(--muted);
+      }
+      footer a { color: #bcbcd6; text-decoration: none; font-weight: 700; }
+      .small { font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="dot"><img src="icon-1024.png" alt="icon" style="width:20px;height:20px;border-radius:4px"/></div>
+        <div>
+          <div class="small muted">by farcaster</div>
+          <h1>Rewards</h1>
+        </div>
+      </header>
+
+      <section class="pill">
+        <div class="icon">⚡</div>
+        <div>
+          <div style="font-weight:800;">Boost unlocked!</div>
+          <div class="muted">You're getting +1000 points for swapping this week</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="muted" style="text-align:center;">Your score</div>
+        <h3 class="score">1,726</h3>
+        <div class="boosted">BOOSTED</div>
+        <div class="grid-3">
+          <div>
+            <div>Your rank</div>
+            <div class="val">#995</div>
+          </div>
+          <div></div>
+          <div>
+            <div>Round ends</div>
+            <div class="val">4d 20h</div>
+          </div>
+        </div>
+        <div class="row">
+          <a class="btn" href="#" onclick="alert('Reward tiers coming soon!')">🏆 Reward Tiers</a>
+          <a class="btn" href="#" onclick="alert('Tips coming soon!')">💡 Tips</a>
+        </div>
+      </section>
+
+      <h2>Leaderboard</h2>
+      <div class="leader you">
+        <div>
+          <div style="font-weight:800;">aminphantom.eth</div>
+          <div class="muted small">1,726</div>
+        </div>
+        <div class="right">#995</div>
+      </div>
+      <div class="leader">
+        <div>
+          <div style="font-weight:800;">tanishq</div>
+          <div class="muted small">20,433</div>
+        </div>
+        <div class="right">#1</div>
+      </div>
+      <div class="leader">
+        <div>
+          <div style="font-weight:800;">pplpleasr</div>
+          <div class="muted small">20,250</div>
+        </div>
+        <div class="right">#2</div>
+      </div>
+
+      <footer class="small">
+        Made with ♥ — <a href="https://warpcast.com/aminphantom.eth" target="_blank" rel="noopener noreferrer">@aminphantom.eth</a>
+      </footer>
+    </div>
+
+    <!-- Farcaster Mini Apps SDK via CDN -->
+    <script type="module">
+      import { sdk } from 'https://esm.sh/@farcaster/miniapp-sdk';
+      // When the UI is ready, notify the host to hide the splash screen
+      window.addEventListener('DOMContentLoaded', async () => {
+        try {
+          await sdk.actions.ready();
+        } catch (err) {
+          console.warn('MiniApp SDK not available (previewing in regular browser is fine).', err);
+        }
+      });
+    </script>
+  </body>
+</html>
